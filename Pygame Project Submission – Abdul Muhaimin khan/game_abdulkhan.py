@@ -115,8 +115,8 @@ class Obstacle:
         pygame.draw.rect(Window, obstacle_color, self.rect)
     #draw a rectangle box that blocks bullet
 class healthPowerUp:
-    def __init__(self):
-        self.rect = pygame.Rect(random.randint(100, Width - 120), random.randint(50, Height - 70), 20, 20)
+    def __init__(self, taken):
+        self.rect = free_spot((20, 20), (100, Width - 120), (50, Height - 70), taken)
         self.active = True
 # a rectangle box that spawn at random location
     def apply(self, ship):
@@ -130,8 +130,8 @@ class healthPowerUp:
             pygame.draw.rect(Window, (0, 222, 121), self.rect)
 #  draws a rectangle 
 class RapidFirePowerUp:
-    def __init__(self):
-        self.rect = pygame.Rect(random.randint(100, Width - 120), random.randint(50, Height - 70), 20, 20)
+    def __init__(self, taken):
+        self.rect = free_spot((20, 20), (100, Width - 120), (50, Height - 70), taken)
         self.active = True
 
     def apply(self, ship):
@@ -139,10 +139,19 @@ class RapidFirePowerUp:
             ship.rapid_fire = True
             ship.rapid_fire_end_time = pygame.time.get_ticks() + 5000
             self.active = False
+            powerup_sound.play()
 #  a rapid fire power up for 5 seconds 
     def draw(self):
         if self.active:
             pygame.draw.rect(Window, (255, 100, 0), self.rect)
+
+def free_spot(size, x_range, y_range, taken):
+    # Picks a random spot that does not touch the wall, a ship or anything already placed.
+    while True:
+        rect = pygame.Rect(random.randint(*x_range), random.randint(*y_range), *size)
+        if rect.inflate(16, 16).collidelist(taken) == -1:
+            taken.append(rect)
+            return rect
 
 def draw_health_bar(x, y, current, max_val, color):
     bar_width = max_val * 10
@@ -182,6 +191,7 @@ def handle_bullets(yellow_ship, red_ship, obstacles):
                         break
 
 def draw_winner(text):
+    win_sound.play()
     text_surface = winner_font.render(text, True, white)
     Window.blit(text_surface, (Width // 2 - text_surface.get_width() // 2, Height // 2 - text_surface.get_height() // 2))
     pygame.display.update()
@@ -199,9 +209,10 @@ def main():
         'up': pygame.K_UP, 'down': pygame.K_DOWN,
         'x_min': seperator.right, 'x_max': Width}, 'left')
 # inititalizing both spaceship and calling function
-    healthpowerup = healthPowerUp()
-    rapid_powerup = RapidFirePowerUp()
-    obstacles = [Obstacle(random.randint(100, 750), random.randint(50, 400)) for _ in range(3)]
+    taken = [seperator, yellow.rect.copy(), red.rect.copy()]
+    obstacles = [Obstacle(*free_spot(obstacle_size, (100, 750), (50, 400), taken).topleft) for _ in range(3)]
+    healthpowerup = healthPowerUp(taken)
+    rapid_powerup = RapidFirePowerUp(taken)
     clock = pygame.time.Clock()
     running = True
 # Sets up game objects and loop.

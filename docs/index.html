@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spaceship Game, a two-player shooter you can play here</title>
+<meta name="description" content="Two ships, one screen, one winner. Play against a friend on one keyboard, or against the computer.">
+<meta property="og:title" content="Spaceship Game">
+<meta property="og:description" content="Two ships, one screen, one winner. Play it in the browser.">
+<meta property="og:image" content="https://abdulmuhaiminkhan.github.io/Spaceship-game/gameplay.png">
+<meta name="theme-color" content="#04101f">
+<link rel="icon" href="assets/ship-yellow.png">
+<link rel="preload" href="assets/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Spaceship Game</h1>
+    <p>First to lose ten health is out.</p>
+  </header>
+
+  <section class="cabinet" aria-label="The game">
+    <canvas id="game" width="900" height="500" tabindex="0" aria-label="Arena with a yellow ship on the left and a red ship on the right"></canvas>
+    <div class="screen" id="menu">
+      <p class="big" id="headline">Two ships, one winner</p>
+      <div class="modes">
+        <button id="vs-cpu" class="primary">Play the computer</button>
+        <button id="vs-friend" class="second">Play a friend</button>
+      </div>
+      <p class="hint" id="hint">A friend needs the same keyboard as you.</p>
+    </div>
+    <div class="touch" id="touch" hidden>
+      <div class="stick" id="stick" aria-hidden="true"><span></span></div>
+      <button id="fire">Fire</button>
+    </div>
+  </section>
+
+  <section class="pilots" aria-label="Controls">
+    <div class="pilot yellow">
+      <h2>Yellow</h2>
+      <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move, <kbd>Space</kbd> to shoot</p>
+    </div>
+    <div class="extras">
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="pause">Pause</button>
+    </div>
+    <div class="pilot red">
+      <h2>Red</h2>
+      <p><kbd aria-label="Arrow keys">↑ ↓ ← →</kbd> to move, <kbd>Enter</kbd> to shoot</p>
+    </div>
+  </section>
+
+  <section class="rules">
+    <h2>What's floating out there</h2>
+    <ul>
+      <li><i class="sw health"></i><span><b>Green</b> gives one health back.</span></li>
+      <li><i class="sw rapid"></i><span><b>Orange</b> fires for you for five seconds.</span></li>
+      <li><i class="sw rock"></i><span><b>Grey blocks</b> soak up every shot. Hide behind them.</span></li>
+      <li><i class="sw shot"></i><span><b>Three shots</b> in the air at once, so make them count.</span></li>
+    </ul>
+  </section>
+
+  <section class="about">
+    <h2>Made in Python first</h2>
+    <p>I wrote the original in Pygame, with classes for the ships, bullets, blocks and power-ups. This browser version keeps the same arena, speeds, hit boxes and sounds. I added a computer opponent and touch controls, and moved the shoot keys, because Ctrl and W together would close your tab.</p>
+    <p><a href="https://github.com/AbdulMuhaiminKhan/Spaceship-game">Read the code on GitHub</a></p>
+  </section>
+</main>
+<footer>
+  <p>Made by <a href="https://abdulmuhaiminkhan.github.io/portfolio/">Abdul Muhaimin Khan</a> in Berlin</p>
+</footer>
+<noscript><p class="noscript">The game needs JavaScript. The Python version on GitHub does not.</p></noscript>
+<script src="game.js"></script>
+</body>
+</html>
