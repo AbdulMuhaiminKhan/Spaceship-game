@@ -14,13 +14,17 @@
 </p>
 
 <p align="center">
+  <b><a href="https://abdulmuhaiminkhan.github.io/Spaceship-game/">Play it in your browser</a></b>, against the computer or a friend. No install needed.
+</p>
+
+<p align="center">
   <img src="docs/gameplay.png" alt="Gameplay: yellow and red ships on either side of a divider, with obstacles, health bars and power-ups" width="85%">
 </p>
 
 ## ✨ Features
 
 - **Local 1v1 multiplayer** on a single keyboard, each player locked to their half of the arena
-- **Random obstacles** that soak up bullets and change every round
+- **Random obstacles** that soak up bullets, change every round and never spawn on a ship
 - **Power-ups**
   - 🟩 **Health**: +1 HP, up to the maximum
   - 🟧 **Rapid fire**: automatic fire for 5 seconds
@@ -36,7 +40,7 @@
 
 Each ship starts with **10 HP**. The first to reach 0 loses.
 
-## 🚀 Run it
+## 🚀 Run the Python version
 
 ```bash
 git clone https://github.com/AbdulMuhaiminKhan/Spaceship-game.git
@@ -63,7 +67,7 @@ Hits are sent through custom Pygame events (`yellow_hit`, `red_hit`), which keep
 
 ```
 Spaceship-game/
-├── docs/                       # banner and gameplay screenshot
+├── docs/                       # browser version (game.js), banner and screenshot
 └── Pygame Project Submission – Abdul Muhaimin khan/
     ├── game_abdulkhan.py       # the whole game
     └── Assets/                 # sprites, background and sound effects
