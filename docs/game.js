@@ -92,7 +92,7 @@ function flyComputer(me, enemy) {
     }
     if (me.y <= 4 && computer.dy < 0) computer.dy = 1;
     if (me.y >= HEIGHT - me.h - 4 && computer.dy > 0) computer.dy = -1;
-    const goal = powerups.find(p => p.x > me.xMin && (p.kind === "rapid" || me.health < MAX_HEALTH));
+    const goal = powerups.find(p => p.x > me.xMin && ((p.kind === "rapid" && time > 8000) || me.health < MAX_HEALTH));
     if (goal && !threat) {
       computer.dx = Math.abs(goal.x - me.x - 20) < 10 ? 0 : Math.sign(goal.x - me.x - 20);
       computer.dy = Math.abs(goal.y - me.y - 15) < 10 ? 0 : Math.sign(goal.y - me.y - 15);
